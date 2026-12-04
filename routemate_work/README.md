@@ -1,39 +1,79 @@
-# RouteMate
+# RouteMate – Smart Ride Sharing Platform
 
-RouteMate stores users, trips, seat requests, and ratings in Supabase instead of browser localStorage.
+## 1. Project Overview
 
-## 1. Install and run
+RouteMate is a smart ride-sharing platform designed to connect people travelling on the same or similar routes. It helps users share available seats, split travel expenses and make journeys more convenient and affordable.
 
-```bash
-npm install
-cp .env.example .env
-npm run dev
-```
+The platform allows users to create trips, search for available rides, send ride requests and connect with other travellers.
 
-On Windows PowerShell, use `Copy-Item .env.example .env` instead of `cp`.
+## 2. Problem Statement
 
-## 2. Create the Supabase database
+Many people travel to the same destinations but use separate vehicles, resulting in higher travel expenses and inefficient use of available seats.
 
-1. Create a project at https://supabase.com.
-2. Open **SQL Editor** in your Supabase project.
-3. Open `supabase_schema.sql`, copy its contents, paste them into SQL Editor, and run it.
-4. Open **Project Settings → API** (or **Data API**) and copy the Project URL and publishable/anon key.
-5. Put them in `.env`:
+RouteMate aims to solve this problem by providing a common platform where travellers can find and share rides.
 
-```env
-VITE_SUPABASE_URL=https://YOUR_PROJECT_ID.supabase.co
-VITE_SUPABASE_ANON_KEY=YOUR_SUPABASE_PUBLISHABLE_OR_ANON_KEY
-```
+## 3. Objectives
 
-Restart the dev server after editing `.env`.
+- Connect people travelling on similar routes.
+- Reduce individual transportation costs.
+- Improve the utilization of available vehicle seats.
+- Make ride searching and booking easier.
+- Provide a rating system to encourage trust among users.
 
-## 3. Data behavior
+## 4. Main Features
 
-- The app reads the `users`, `trips`, `requests`, and `ratings` tables on startup.
-- If all four tables are empty, it inserts the sample data from `src/data/seedData.ts` once.
-- Changes made in the app are saved to Supabase.
-- The selected demo user is kept in app memory and resets when the page is refreshed.
+### User Management
+- User registration and login.
+- Manage user information.
+- View user details.
 
-## Important security note
+### Trip Management
+- Create new trips.
+- Add starting point and destination.
+- Specify travel date and available seats.
+- View available trips.
 
-The included SQL policies are permissive so the college demo can be tested without a login system. They are **not suitable for a public production app**. Before public deployment, add Supabase Auth and restrict row access so users can only update their own profiles and permitted records. Never put a Supabase `service_role` or secret key in a frontend `.env` variable; use only the publishable/anon key in this React app.
+### Ride Search
+- Search for trips based on travel routes.
+- Find suitable rides.
+- Check available seats.
+
+### Ride Requests
+- Send requests to join a trip.
+- Accept or reject ride requests.
+- Manage trip requests.
+
+### Rating System
+- Rate other users after a trip.
+- Provide feedback and comments.
+- View ratings and reviews.
+
+## 5. Technologies Used
+
+- Frontend: HTML, CSS and JavaScript (update if your actual frontend uses a different framework).
+- Backend: Node.js.
+- Database: Supabase.
+- Database Engine: PostgreSQL.
+- Development Environment: Visual Studio Code.
+- Version Control: Git and GitHub.
+
+## 6. Database Structure
+
+RouteMate uses Supabase to store and manage application data.
+
+Main database tables:
+
+| Table | Purpose |
+|---|---|
+| users | Stores user information |
+| trips | Stores trip details |
+| requests | Stores ride requests |
+| ratings | Stores user ratings and feedback |
+
+## 7. Project Architecture
+
+The application connects the frontend, backend and Supabase database.
+
+1. Users interact with the application.
+2. Application logic processes user actions.
+3. Supabase
