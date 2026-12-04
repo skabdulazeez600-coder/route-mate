@@ -1,0 +1,6 @@
+{
+  "name": "RouteMate",
+  "description": "Smart route-based intercity ride sharing and travel matching platform for splitting fuel costs and filling empty car seats.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
